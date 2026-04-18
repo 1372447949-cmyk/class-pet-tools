@@ -1,2 +1,393 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[你的名字]教师AI工具集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .nav-active {
+                @apply bg-primary text-white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-gray-800">[你的名字]的教学工具</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">热门工具</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">AI助手</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">帮助中心</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="fa fa-user mr-2"></i>登录
+                </button>
+                <button class="md:hidden text-gray-600">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 热门推荐横幅 -->
+        <div class="bg-gradient-to-r from-primary to-secondary text-white rounded-xl p-6 mb-8">
+            <h2 class="text-2xl font-bold mb-2">🔥 [你的名字]专属教学工具</h2>
+            <p class="mb-4">永久免费的教师AI工具，让教学更轻松</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center card-hover">
+                    <div class="text-3xl mb-2">🐾</div>
+                    <div class="font-medium">班级宠物积分</div>
+                    <div class="text-xs text-white/80">永久免费</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center card-hover">
+                    <div class="text-3xl mb-2">📝</div>
+                    <div class="font-medium">同步作文批改</div>
+                    <div class="text-xs text-white/80">AI智能批改</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center card-hover">
+                    <div class="text-3xl mb-2">🎲</div>
+                    <div class="font-medium">抽奖扭蛋机</div>
+                    <div class="text-xs text-white/80">课堂互动神器</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center card-hover">
+                    <div class="text-3xl mb-2">🎓</div>
+                    <div class="font-medium">教师AI</div>
+                    <div class="text-xs text-white/80">全能教学助手</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功能分类标签页 -->
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-2 mb-6" id="category-tabs">
+                <button class="px-4 py-2 rounded-lg nav-active" data-category="all">全部工具</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="zuowen">作文&批改</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="ai-teaching">AI教学</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="creative">AI创意教学</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="headteacher">班主任专区</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="convert">教案转换</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="public">公开课专区</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="games">学科小游戏</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="exam">考试专区</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="ai-assistant">AI助手</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="thesis">课题&论文</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors" data-category="kindergarten">幼儿园专区</button>
+            </div>
+
+            <!-- 工具卡片网格 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4" id="tools-grid">
+                <!-- 作文&批改 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">✍️</div>
+                    <h3 class="font-medium text-gray-800">语文作文批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">AI智能评分+评语</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">📖</div>
+                    <h3 class="font-medium text-gray-800">同步作文批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">小学到高中全覆盖</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">🌍</div>
+                    <h3 class="font-medium text-gray-800">英语作文批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">语法+内容双批改</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">📚</div>
+                    <h3 class="font-medium text-gray-800">读后续写批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">高考英语专项</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">📝</div>
+                    <h3 class="font-medium text-gray-800">课文默写批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">语文英语都支持</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="zuowen">
+                    <div class="text-2xl mb-2 text-primary">🧮</div>
+                    <h3 class="font-medium text-gray-800">数学作业批改</h3>
+                    <p class="text-xs text-gray-500 mt-1">拍照上传自动批改</p>
+                </div>
+
+                <!-- AI教学 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">📋</div>
+                    <h3 class="font-medium text-gray-800">教案设计</h3>
+                    <p class="text-xs text-gray-500 mt-1">个性化教案生成</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">📊</div>
+                    <h3 class="font-medium text-gray-800">大单元设计</h3>
+                    <p class="text-xs text-gray-500 mt-1">新课标要求</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">📝</div>
+                    <h3 class="font-medium text-gray-800">AI出题</h3>
+                    <p class="text-xs text-gray-500 mt-1">多学科智能命题</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">📚</div>
+                    <h3 class="font-medium text-gray-800">教材梳理</h3>
+                    <p class="text-xs text-gray-500 mt-1">知识点结构化</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">🎯</div>
+                    <h3 class="font-medium text-gray-800">分层作业</h3>
+                    <p class="text-xs text-gray-500 mt-1">因材施教</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-teaching">
+                    <div class="text-2xl mb-2 text-secondary">📖</div>
+                    <h3 class="font-medium text-gray-800">整本书阅读</h3>
+                    <p class="text-xs text-gray-500 mt-1">阅读指导设计</p>
+                </div>
+
+                <!-- 班主任专区 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">🏆</div>
+                    <h3 class="font-medium text-gray-800">批量学生评语</h3>
+                    <p class="text-xs text-gray-500 mt-1">个性化评语生成</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">📢</div>
+                    <h3 class="font-medium text-gray-800">家长通知</h3>
+                    <p class="text-xs text-gray-500 mt-1">各类通知模板</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">🏫</div>
+                    <h3 class="font-medium text-gray-800">班级座位表</h3>
+                    <p class="text-xs text-gray-500 mt-1">自动排座位</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">📅</div>
+                    <h3 class="font-medium text-gray-800">班级值日表</h3>
+                    <p class="text-xs text-gray-500 mt-1">智能排班</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">🎖️</div>
+                    <h3 class="font-medium text-gray-800">奖状生成器</h3>
+                    <p class="text-xs text-gray-500 mt-1">多种模板可选</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="headteacher">
+                    <div class="text-2xl mb-2 text-accent">🔊</div>
+                    <h3 class="font-medium text-gray-800">教室分贝管家</h3>
+                    <p class="text-xs text-gray-500 mt-1">实时监测噪音</p>
+                </div>
+
+                <!-- 学科小游戏 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">🐾</div>
+                    <h3 class="font-medium text-gray-800">班级宠物积分</h3>
+                    <p class="text-xs text-gray-500 mt-1">永久免费</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">🎲</div>
+                    <h3 class="font-medium text-gray-800">抽奖扭蛋机</h3>
+                    <p class="text-xs text-gray-500 mt-1">课堂互动神器</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">🎯</div>
+                    <h3 class="font-medium text-gray-800">随机点名</h3>
+                    <p class="text-xs text-gray-500 mt-1">公平公正</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">🎮</div>
+                    <h3 class="font-medium text-gray-800">单词消消乐</h3>
+                    <p class="text-xs text-gray-500 mt-1">边玩边学</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">⏱️</div>
+                    <h3 class="font-medium text-gray-800">倒计时生成器</h3>
+                    <p class="text-xs text-gray-500 mt-1">课堂计时工具</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="games">
+                    <div class="text-2xl mb-2 text-success">🎡</div>
+                    <h3 class="font-medium text-gray-800">抽奖大转盘</h3>
+                    <p class="text-xs text-gray-500 mt-1">自定义奖品</p>
+                </div>
+
+                <!-- AI助手 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">🤖</div>
+                    <h3 class="font-medium text-gray-800">AI搜索</h3>
+                    <p class="text-xs text-gray-500 mt-1">智能问答</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">📄</div>
+                    <h3 class="font-medium text-gray-800">AI读文件</h3>
+                    <p class="text-xs text-gray-500 mt-1">文档总结分析</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">🖼️</div>
+                    <h3 class="font-medium text-gray-800">AI读图</h3>
+                    <p class="text-xs text-gray-500 mt-1">图片文字识别</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">✍️</div>
+                    <h3 class="font-medium text-gray-800">AI润色扩写</h3>
+                    <p class="text-xs text-gray-500 mt-1">文章优化</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">🎨</div>
+                    <h3 class="font-medium text-gray-800">海报设计</h3>
+                    <p class="text-xs text-gray-500 mt-1">AI生成海报</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="ai-assistant">
+                    <div class="text-2xl mb-2 text-warning">📝</div>
+                    <h3 class="font-medium text-gray-800">工作总结</h3>
+                    <p class="text-xs text-gray-500 mt-1">各类总结模板</p>
+                </div>
+
+                <!-- 幼儿园专区 -->
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">👶</div>
+                    <h3 class="font-medium text-gray-800">观察记录</h3>
+                    <p class="text-xs text-gray-500 mt-1">自定义模板</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">📖</div>
+                    <h3 class="font-medium text-gray-800">学习故事</h3>
+                    <p class="text-xs text-gray-500 mt-1">生成学习故事</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">🎨</div>
+                    <h3 class="font-medium text-gray-800">环创模板</h3>
+                    <p class="text-xs text-gray-500 mt-1">幼儿园环境创设</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">👨‍👩‍👧</div>
+                    <h3 class="font-medium text-gray-800">幼儿评语</h3>
+                    <p class="text-xs text-gray-500 mt-1">个性化评语</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">📅</div>
+                    <h3 class="font-medium text-gray-800">周计划</h3>
+                    <p class="text-xs text-gray-500 mt-1">教学周计划</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4 card-hover" data-category="kindergarten">
+                    <div class="text-2xl mb-2 text-danger">✏️</div>
+                    <h3 class="font-medium text-gray-800">简笔画</h3>
+                    <p class="text-xs text-gray-500 mt-1">分步骤教程</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">[你的名字]的教学工具</h3>
+                    <p class="text-gray-400 text-sm">专为[你的班级/学校]打造的AI教学工具集，让教学工作更轻松高效。</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">热门工具</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">帮助中心</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">关于我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">学科分类</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">语文</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">数学</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">英语</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">综合学科</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fa fa-envelope mr-2"></i>[你的QQ邮箱]@qq.com</li>
+                        <li><i class="fa fa-wechat mr-2"></i>[你的微信号]</li>
+                        <li><i class="fa fa-qq mr-2"></i>[你的QQ号]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2026 [你的名字] 版权所有 | 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 分类标签切换功能
+        const tabs = document.querySelectorAll('#category-tabs button');
+        const tools = document.querySelectorAll('#tools-grid > div');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有标签的活跃状态
+                tabs.forEach(t => {
+                    t.classList.remove('nav-active');
+                    t.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                });
+
+                // 添加当前标签的活跃状态
+                tab.classList.add('nav-active');
+                tab.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+
+                const category = tab.dataset.category;
+
+                // 显示对应分类的工具
+                tools.forEach(tool => {
+                    if (category === 'all' || tool.dataset.category === category) {
+                        tool.style.display = 'block';
+                    } else {
+                        tool.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 工具卡片点击效果
+        tools.forEach(tool => {
+            tool.addEventListener('click', () => {
+                const toolName = tool.querySelector('h3').textContent;
+                alert(`您点击了"${toolName}"工具，功能开发中...`);
+            });
+        });
+    </script>
+</body>
+</html>
